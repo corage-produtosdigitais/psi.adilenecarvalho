@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Desafio Leve em 7 dias</title><meta name="theme-color" content="#6d2036"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="stylesheet" href="style.css">
+<style>.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:6px 0 16px}.dia{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--linha);background:var(--branco);color:var(--marsala);font-size:17px;font-family:inherit;cursor:pointer}.dia.ok{background:var(--marsala);color:#fff;border-color:var(--marsala)}.dia.hoje{border:2.5px solid var(--marsala2)}.dia.sel{box-shadow:0 0 0 3px var(--rose)}</style></head>
+<body><div class="wrap">
+<div class="topo"><a class="voltar" href="index.html">‹</a><span class="nome">Adilene Carvalho</span></div>
+<h1>Desafio Leve em 7 dias</h1>
+<p style="margin:8px 0">Um gesto pequeno por dia. Toque no dia para ver e marque quando fizer.</p>
+<div class="dias" id="dias"></div>
+<div class="card fade" id="card"></div>
+<div class="card" id="presente" style="display:none;text-align:center;background:var(--blush)"><h2>Você concluiu! 🌸</h2><p>Sete dias de cuidado com você. A Adilene preparou um presente para quem chega até aqui.</p><a class="btn" href="cadastro.html?i=Presente%20do%20desafio&m=Conclu%C3%AD%20o%20Desafio%20Leve">Quero meu presente</a></div>
+<button class="btn claro" id="zera">Recomeçar o desafio</button>
+<p class="aviso">Conteúdo de orientação geral. Não substitui atendimento psicológico.</p>
+<p class="rodape">Corage produtos digitais, direitos reservados.<br>Desenvolvido por @eve.imagememarca</p>
+</div>
+<script>
+var D=[["Respire","Faça 5 respirações lentas antes de pegar o celular de manhã."],["Mexa o corpo","Caminhe ou alongue por 10 minutos."],["Gratidão","Escreva 3 coisas pelas quais você é grata hoje."],["Um hobby","Dedique 20 minutos a algo que você ama, só por prazer."],["Conexão","Mande uma mensagem carinhosa para alguém querido."],["Um limite","Diga um \"não\" gentil a algo que você não quer fazer."],["Celebre","Faça algo especial para você e reconheça sua caminhada."]];
+var S={ini:Date.now(),ok:[]};
+try{var x=JSON.parse(localStorage.getItem('adi_des'));if(x&&x.ok)S=x}catch(e){}
+function salva(){try{localStorage.setItem('adi_des',JSON.stringify(S))}catch(e){}}
+var hoje=Math.min(6,Math.floor((Date.now()-S.ini)/864e5)),sel=hoje;
+function ver(){
+ var h='';for(var k=0;k<7;k++)h+='<button class="dia'+(S.ok.indexOf(k)>-1?' ok':'')+(k==hoje?' hoje':'')+(k==sel?' sel':'')+'" data-k="'+k+'">'+(k+1)+'</button>';
+ var d=document.getElementById('dias');d.innerHTML=h;
+ d.querySelectorAll('.dia').forEach(function(b){b.onclick=function(){sel=+b.dataset.k;ver()}});
+ var f=S.ok.indexOf(sel)>-1;
+ document.getElementById('card').innerHTML='<div class="rotulo">Dia '+(sel+1)+'</div><h2>'+D[sel][0]+'</h2><p>'+D[sel][1]+'</p><button class="btn'+(f?' claro':'')+'" id="m">'+(f?'Desmarcar':'Marcar como feito')+'</button>';
+ document.getElementById('m').onclick=function(){var p=S.ok.indexOf(sel);if(p>-1)S.ok.splice(p,1);else S.ok.push(sel);salva();ver()};
+ document.getElementById('presente').style.display=S.ok.length==7?'block':'none';
+}
+document.getElementById('zera').onclick=function(){S={ini:Date.now(),ok:[]};salva();hoje=0;sel=0;ver()};
+ver();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+</script></body></html>
