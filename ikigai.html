@@ -20,10 +20,10 @@
 <script>
 document.querySelectorAll('details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('details').forEach(function(o){if(o!==d)o.open=false})})});
 var Q=[
-["💗","O que você ama","O que te faz perder a noção do tempo?","#e8b4b8"],
-["🌟","No que você é boa","O que as pessoas elogiam em você?","#c46a7c"],
-["🌍","O que o mundo precisa","Que ajuda você gostaria de levar às pessoas?","#a8465c"],
-["💼","Pelo que você pode ser paga","O que alguém pagaria para você fazer?","#6d2036"]];
+["","O que você ama","O que te faz perder a noção do tempo?","#e8b4b8"],
+["","No que você é boa","O que as pessoas elogiam em você?","#c46a7c"],
+["","O que o mundo precisa","Que ajuda você gostaria de levar às pessoas?","#a8465c"],
+["","Pelo que você pode ser paga","O que alguém pagaria para você fazer?","#6d2036"]];
 var R=[["","",""],["","",""],["","",""],["","",""]],p=0,t=document.getElementById('t');
 try{var s=JSON.parse(localStorage.getItem('adi_ikigai'));if(s&&s.length==4)R=s}catch(e){}
 function salva(){try{localStorage.setItem('adi_ikigai',JSON.stringify(R))}catch(e){}}
@@ -44,7 +44,7 @@ function fim(){
  '<div class="ven"><svg viewBox="0 0 300 300"><g fill-opacity=".55">'+
  '<circle cx="150" cy="95" r="70" fill="#e8b4b8"/><circle cx="205" cy="150" r="70" fill="#c46a7c"/><circle cx="150" cy="205" r="70" fill="#a8465c"/><circle cx="95" cy="150" r="70" fill="#6d2036"/></g>'+
  '<g font-size="11" text-anchor="middle" fill="#3a1220"><text x="150" y="60">Amo</text><text x="248" y="153">Sou boa</text><text x="150" y="250">Mundo precisa</text><text x="52" y="153">Posso ser paga</text></g>'+
- '<circle cx="150" cy="150" r="22" fill="#fffdfc"/><text x="150" y="157" font-size="20" text-anchor="middle">🌸</text></svg></div>';
+ '<circle cx="150" cy="150" r="22" fill="#fffdfc"/><text x="150" y="157" font-size="20" text-anchor="middle"></text></svg></div>';
  Q.forEach(function(q,k){var v=R[k].filter(function(x){return x.trim()}).map(esc);h+='<div class="item"><b>'+q[0]+' '+q[1]+'</b>'+(v.length?v.join(' · '):'–')+'</div>'});
  h+='<p style="margin:12px 0">Olhe onde as respostas se repetem. Ali mora o seu caminho.</p><a class="btn" href="cadastro.html?i=Psicoterapia&m=Fiz%20o%20Ikigai">Quero conversar sobre meu Ikigai</a><button class="btn claro" id="re">Refazer</button>';
  t.innerHTML='<div class="fade">'+h+'</div>';

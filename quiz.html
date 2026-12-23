@@ -25,9 +25,9 @@ function ver(){
 }
 function fim(){
  var r,tx;
- if(pts>=9){r='Relações em equilíbrio 🌸';tx='Você cuida bem dos seus vínculos e de si. Continue protegendo o que faz bem.'}
- else if(pts>=5){r='Há pontos para cuidar 🌷';tx='Suas relações têm coisas boas e outras que pedem atenção. Escolha uma conversa ou um limite para começar.'}
- else{r='Hora de se acolher 🤍';tx='Parece que você tem carregado muito. Você não precisa fazer isso sozinha: conversar com uma psicóloga pode ajudar.'}
+ if(pts>=9){r='Relações em equilíbrio';tx='Você cuida bem dos seus vínculos e de si. Continue protegendo o que faz bem.'}
+ else if(pts>=5){r='Há pontos para cuidar';tx='Suas relações têm coisas boas e outras que pedem atenção. Escolha uma conversa ou um limite para começar.'}
+ else{r='Hora de se acolher';tx='Parece que você tem carregado muito. Você não precisa fazer isso sozinha: conversar com uma psicóloga pode ajudar.'}
  t.innerHTML='<div class="fade card"><div class="rotulo">Seu resultado</div><h2>'+r+'</h2><p>'+tx+'</p>'+
  '<a class="btn" href="cadastro.html?i=Psicoterapia&m=Fiz%20o%20quiz%20de%20rela%C3%A7%C3%B5es">Quero conversar com a Adilene</a>'+
  '<button class="btn claro" onclick="i=0;pts=0;ver()">Refazer</button></div>'+

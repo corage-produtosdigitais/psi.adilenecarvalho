@@ -14,15 +14,15 @@
 </div>
 <script>
 var P=[
-["🌳","Parque Ibirapuera","Natureza","Caminhe, sente na grama e respire. Vá no fim da tarde."],
-["🌿","Parque Villa-Lobos","Natureza","Bom para pedalar, ler ao ar livre ou fazer um piquenique."],
-["🦜","Parque da Água Branca","Natureza","Um pedacinho de roça na cidade, com bichos e sombra."],
-["🌇","Praça do Pôr do Sol","Para ir acompanhada","Leve alguém querido e veja o pôr do sol na Vila Madalena."],
-["🚶","Avenida Paulista aos domingos","Para ir acompanhada","A avenida fecha para carros: caminhe, veja música e arte de rua."],
-["🎨","Beco do Batman","Arte e cultura","Grafites coloridos para passear e fotografar."],
-["📚","Biblioteca Mário de Andrade","Arte e cultura","Um refúgio no centro para ler e folhear livros."],
-["🍇","Mercado Municipal","Para ir acompanhada","Entrada livre. Passeie pelos cheiros e cores e divida um lanche."],
-["🌺","Parque da Luz","Natureza","Jardim histórico no centro, perfeito para uma pausa."]];
+["","Parque Ibirapuera","Natureza","Caminhe, sente na grama e respire. Vá no fim da tarde."],
+["","Parque Villa-Lobos","Natureza","Bom para pedalar, ler ao ar livre ou fazer um piquenique."],
+["","Parque da Água Branca","Natureza","Um pedacinho de roça na cidade, com bichos e sombra."],
+["","Praça do Pôr do Sol","Para ir acompanhada","Leve alguém querido e veja o pôr do sol na Vila Madalena."],
+["","Avenida Paulista aos domingos","Para ir acompanhada","A avenida fecha para carros: caminhe, veja música e arte de rua."],
+["","Beco do Batman","Arte e cultura","Grafites coloridos para passear e fotografar."],
+["","Biblioteca Mário de Andrade","Arte e cultura","Um refúgio no centro para ler e folhear livros."],
+["","Mercado Municipal","Para ir acompanhada","Entrada livre. Passeie pelos cheiros e cores e divida um lanche."],
+["","Parque da Luz","Natureza","Jardim histórico no centro, perfeito para uma pausa."]];
 var l=document.getElementById('lista'),t=document.getElementById('tipo');
 function ver(){var h='';P.forEach(function(p){if(t.value&&p[2]!=t.value)return;h+='<details><summary>'+p[0]+' '+p[1]+'</summary><p>'+p[3]+'</p><p style="font-size:14px;color:#947a7f">'+p[2]+'</p></details>'});l.innerHTML=h||'<p>Nada por aqui ainda.</p>';
  l.querySelectorAll('details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)l.querySelectorAll('details').forEach(function(o){if(o!==d)o.open=false})})})}

@@ -14,9 +14,9 @@
 </div>
 <script>
 var I=[
-[["🎧","Ouça uma música inteira de olhos fechados."],["✍️","Escreva 3 coisas boas do seu dia."],["🌿","Regue uma planta ou olhe uma pela janela."],["☕","Tome um chá sem o celular."],["🖍️","Rabisque algo sem se preocupar com o resultado."]],
-[["🚶","Caminhe ao redor do quarteirão, sem pressa."],["📖","Leia dez páginas de um livro de que você gosta."],["🍪","Prepare uma receita simples só para você."],["🎶","Monte uma playlist de músicas que te acalmam."],["📷","Fotografe três coisas bonitas do seu caminho."]],
-[["🎨","Pinte, desenhe ou faça colagem."],["🧶","Comece um trabalho manual: crochê, bordado, argila."],["🌳","Passeie num parque ou jardim."],["🎬","Veja um filme de que você gosta, sem culpa."],["👭","Convide alguém querido para um café."]]];
+[["","Ouça uma música inteira de olhos fechados."],["","Escreva 3 coisas boas do seu dia."],["","Regue uma planta ou olhe uma pela janela."],["","Tome um chá sem o celular."],["","Rabisque algo sem se preocupar com o resultado."]],
+[["","Caminhe ao redor do quarteirão, sem pressa."],["","Leia dez páginas de um livro de que você gosta."],["","Prepare uma receita simples só para você."],["","Monte uma playlist de músicas que te acalmam."],["","Fotografe três coisas bonitas do seu caminho."]],
+[["","Pinte, desenhe ou faça colagem."],["","Comece um trabalho manual: crochê, bordado, argila."],["","Passeie num parque ou jardim."],["","Veja um filme de que você gosta, sem culpa."],["","Convide alguém querido para um café."]]];
 var t=document.getElementById('tempo'),c=document.getElementById('ideia'),u=-1;
 function sorteia(){var l=I[+t.value],k;do{k=Math.floor(Math.random()*l.length)}while(k==u&&l.length>1);u=k;
  c.classList.remove('fade');void c.offsetWidth;c.classList.add('fade');

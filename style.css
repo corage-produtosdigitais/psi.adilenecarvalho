@@ -1,4 +1,5 @@
-:root{--marsala:#6d2036;--marsala2:#8a2f47;--rose:#e8b4b8;--rose2:#f3d3d5;--blush:#f8e6e6;--creme:#fdf6f3;--texto:#4a3a3d;--branco:#fffdfc;--linha:#ecd6d6}
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@300;400;500&display=swap');
+:root{--marsala:#4f1524;--marsala2:#7a2a3c;--rose:#d9c29a;--rose2:#e9dcc2;--blush:#f1ebe0;--creme:#faf7f2;--texto:#3b302f;--branco:#fffdfa;--linha:#e6dccb;--ouro:#9a7b45}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.55;color:var(--texto);background:var(--creme);min-height:100vh}
@@ -42,3 +43,14 @@ label{font-size:16px;color:var(--marsala);display:block;margin-bottom:4px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(30px);background:var(--marsala);color:#fff;padding:14px 22px;border-radius:99px;font-size:17px;opacity:0;transition:all .3s;pointer-events:none;z-index:9;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%)}
 h3{margin-bottom:6px}
+
+/* refinamento */
+body{font-family:Poppins,system-ui,sans-serif;font-weight:300;font-size:17px}
+h1,h2,h3,.ferramenta b,.topo .nome{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+h1{font-size:36px}h2{font-size:30px}
+.btn{border-radius:4px;font-weight:500;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.btn.claro{border:1px solid var(--ouro)}
+.card,details,.opcao,.ferramenta,input,select,textarea{border-radius:6px}
+.card,.ferramenta{box-shadow:0 10px 30px rgba(79,21,36,.05)}
+summary{font-weight:500}b,strong{font-weight:500}
+.rotulo{color:var(--ouro);font-size:12px}
